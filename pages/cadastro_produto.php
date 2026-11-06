@@ -1,29 +1,22 @@
 <?php
-require_once __DIR__ . '/../db/conexao.php';
+require '../db/conexao.php';
 
-include_once __DIR__ . '/partials/head.php';
-include_once __DIR__ . '/partials/header.php';
-include_once __DIR__ . '/partials/nav.php';
-
-$mensagem = "";
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_POST) {
     $nome = $_POST['nome'];
     $preco = $_POST['preco'];
-    $tamanho = $_POST['tamanho'];
 
-    if (!empty($nome) && !empty($preco) && !empty($tamanho)) {
-        $sql = "INSERT INTO produtos (nome, preco, tamanho) VALUES (?, ?, ?)";
-        $stmt = $conexao->prepare($sql);
-        $stmt->bind_param("sds", $nome, $preco, $tamanho);
+    $sql = "INSERT INTO produto(nome, preco) VALUES ('$nome', $preco)";
 
-        if ($stmt->execute()) {
-            $mensagem = "<p style='color: green; font-weight: bold; margin-bottom: 15px;'>Roupa cadastrada com sucesso!</p>";
-        } else {
-            $mensagem = "<p style='color: red; font-weight: bold; margin-bottom: 15px;'>Erro ao cadastrar no banco.</p>";
-        }
-        $stmt->close();
-    } else {
-        $mensagem = "<p style='color: red; font-weight: bold; margin-bottom: 15px;'>Por favor, preencha todos os campos.</p>";
-    }
+    $conexao->query($sql);
 }
+?>
+
+<?php include './includes/head.php'; ?>
+
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+    <?php include_once './includes/header.php'; ?>
+    <main class="flex-grow">
+        <?php include './includes/cadastro_produtos/forms.php' ?>
+    </main>
+    <?php include_once './includes/footer.php'; ?>
+</body>
