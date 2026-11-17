@@ -9,7 +9,6 @@
     <link href="https://jsdelivr.net" rel="stylesheet">
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -47,7 +46,7 @@
             font-size: 0.75rem;
         }
 
-       
+
         nav {
             background-color: #1c1c1c;
             padding: 16px;
@@ -70,8 +69,8 @@
             background-color: #333333;
             color: #ffffff;
         }
-s
-        main {
+
+        s main {
             flex: 1;
             max-width: 1100px;
             width: 100%;
@@ -163,6 +162,15 @@ s
 
         .btn-dark:hover {
             background-color: #333333;
+        }
+
+        footer {
+            background-color: #111111;
+            color: #aaaaaa;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.85rem;
         }
     </style>
 </head>
