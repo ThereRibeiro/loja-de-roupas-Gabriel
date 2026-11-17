@@ -1,55 +1,72 @@
 <?php
-include 'partials/head.php';
-include 'partials/header.php';
-include 'partials/nav.php';
+require __DIR__ . '/../db/conexao.php';
 
-$produtos = [
-    [
-        "id" => 1,
-        "nome" => "Jaqueta Jeans Oversized",
-        "imagem_ref" => "Jaqueta-Jeans-Oversized.jfif",
-        "preco" => 199.90,
-        "categoria" => "Vitrine de Destaques"
-    ],
-    [
-        "id" => 2,
-        "nome" => "Calça Chino Slim",
-        "imagem_ref" => "Calça-Chino-Slim.webp",
-        "preco" => 129.90,
-        "categoria" => "Vitrine de Destaques"
-    ],
-    [
-        "id" => 3,
-        "nome" => "Vestido Midi Casual",
-        "imagem_ref" => "Vestido-Midi-Casual",
-        "preco" => 149.90,
-        "categoria" => "Vitrine de Destaques"
-    ]
-];
+
+if (isset($_GET['excluir'])) {
+    $idExcluir = intval($_GET['excluir']);
+    $stmt = $conexao->prepare("DELETE FROM produtos WHERE id = ?");
+    $stmt->bind_param("i", $idExcluir);
+    $stmt->execute();
+    $stmt->close();
+    header("Location: index.php?pagina=estoque");
+    exit;
+}
+
+
+$resultado = $conexao->query("SELECT * FROM produtos ORDER BY id DESC");
+
+require __DIR__ . '/includes/head.php';
+require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/nav.php';
 ?>
 
 <main class="container my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Vitrine de Destaques</h2>
-        <a href="cadastro-produto.php" class="btn btn-success">Adicionar Novo</a>
+        <h2 class="fw-bold m-0">Controle de Estoque</h2>
+        <a href="index.php?pagina=cadastro" class="btn btn-dark">
+            <i class="bi bi-plus-lg"></i> Adicionar Novo
+        </a>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        <?php foreach ($produtos as $produto): ?>
-            <div class="col">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body text-center d-flex flex-column justify-content-between">
-                        <h5 class="card-title text-dark"><?= htmlspecialchars($produto['nome']) ?></h5>
-                        <p class="text-muted small">Img: <?= htmlspecialchars($produto['imagem_ref']) ?></p>
-                        <h4 class="text-primary my-3">R$ <?= number_format($produto['preco'], 2, ',', '.') ?></h4>
-                        <button class="btn btn-outline-primary w-100">Comprar</button>
-                    </div>
-                </div>
-            </div>
-        <?php endforeach; ?>
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#ID</th>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Preço</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ($resultado && $resultado->num_rows > 0): ?>
+                        <?php while ($produto = $resultado->fetch_assoc()): ?>
+                            <tr>
+                                <td class="fw-bold text-secondary">#<?= $produto['id'] ?></td>
+                                <td class="fw-semibold"><?= htmlspecialchars($produto['nome']) ?></td>
+                                <td><span class="badge bg-secondary"><?= htmlspecialchars($produto['categoria']) ?></span></td>
+                                <td class="text-success fw-bold">R$ <?= number_format($produto['preco'], 2, ',', '.') ?></td>
+                                <td class="text-end">
+                                    <a href="index.php?pagina=estoque&excluir=<?= $produto['id'] ?>"
+                                        class="btn btn-sm btn-outline-danger"
+                                        title="Excluir"
+                                        onclick="return confirm('Tem certeza que deseja excluir esta peça?');">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">Nenhum produto cadastrado no estoque.</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 </main>
 
-<?php
-include 'partials/footer.php';
-?>
+<?php require __DIR__ . '/includes/footer.php'; ?>
