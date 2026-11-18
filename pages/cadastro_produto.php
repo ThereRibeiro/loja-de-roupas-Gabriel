@@ -7,16 +7,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = $_POST['nome'] ?? '';
     $preco = $_POST['preco'] ?? 0;
     $categoria = $_POST['categoria'] ?? '';
+    $imagem = $_POST['imagem_url'] ?? '';
+
+    if (isset($_FILES['imagem_arquivo']) && $_FILES['imagem_arquivo']['error'] === UPLOAD_ERR_OK) {
+        $pastaDestino = __DIR__ . '/../img/';
+        if (!is_dir($pastaDestino)) {
+            mkdir($pastaDestino, 0777, true);
+        }
+        $extensao = pathinfo($_FILES['imagem_arquivo']['name'], PATHINFO_EXTENSION);
+        $novoNome = uniqid('roupa_') . '.' . $extensao;
+        if (move_uploaded_file($_FILES['imagem_arquivo']['tmp_name'], $pastaDestino . $novoNome)) {
+            $imagem = 'img/' . $novoNome;
+        }
+    }
 
     if (!empty($nome) && !empty($preco) && !empty($categoria)) {
-        $stmt = $conexao->prepare("INSERT INTO produtos (nome, preco, categoria) VALUES (?, ?, ?)");
-        $stmt->bind_param("sds", $nome, $preco, $categoria);
+        $stmt = $conexao->prepare("INSERT INTO produtos (nome, preco, categoria, imagem) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("sdss", $nome, $preco, $categoria, $imagem);
 
         if ($stmt->execute()) {
-            $mensagem = '<div class="alert alert-success alert-dismissible fade show" role="alert">
-                            <strong>Sucesso!</strong> Produto cadastrado no estoque.
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                         </div>';
+            $mensagem = '<div class="alert alert-success"><strong>Sucesso!</strong> Produto cadastrado com foto na vitrine e no estoque.</div>';
         } else {
             $mensagem = '<div class="alert alert-danger">Erro ao cadastrar: ' . $conexao->error . '</div>';
         }
@@ -30,32 +40,41 @@ require __DIR__ . '/includes/nav.php';
 ?>
 
 <main class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <?= $mensagem ?>
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-dark text-white py-3">
-                    <h4 class="mb-0 fs-5"><i class="bi bi-tag"></i> Cadastrar Novo Produto</h4>
-                </div>
-                <div class="card-body p-4">
-                    <form action="index.php?pagina=cadastro" method="POST">
-                        <div class="mb-3">
-                            <label for="nome" class="form-label fw-semibold">Nome da Peça</label>
-                            <input type="text" class="form-control" id="nome" name="nome" required placeholder="Ex: Jaqueta Jeans Oversized">
-                        </div>
-                        <div class="mb-3">
-                            <label for="preco" class="form-label fw-semibold">Preço (R$)</label>
-                            <input type="number" step="0.01" class="form-control" id="preco" name="preco" required placeholder="Ex: 199.90">
-                        </div>
-                        <div class="mb-4">
-                            <label for="categoria" class="form-label fw-semibold">Categoria / Seção</label>
-                            <input type="text" class="form-control" id="categoria" name="categoria" required placeholder="Ex: Vitrine de Destaques">
-                        </div>
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-dark btn-lg">Salvar Produto</button>
-                        </div>
-                    </form>
-                </div>
+    <div class="form-container">
+        <?= $mensagem ?>
+        <div class="card">
+            <div class="card-header-dark">
+                <h4><i class="bi bi-tag"></i> Cadastrar Novo Produto</h4>
+            </div>
+            <div class="card-body" style="text-align: left;">
+                <form action="index.php?pagina=cadastro" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="nome">Nome da Peça</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Ex: Jaqueta Jeans Oversized">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preco">Preço (R$)</label>
+                        <input type="number" step="0.01" id="preco" name="preco" required placeholder="Ex: 199.90">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Categoria / Seção</label>
+                        <input type="text" id="categoria" name="categoria" required placeholder="Ex: Vitrine de Destaques">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagem_arquivo">Escolher Foto do Computador (Opcional)</label>
+                        <input type="file" id="imagem_arquivo" name="imagem_arquivo" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagem_url">Ou Cole o Link da Foto (Opcional)</label>
+                        <input type="text" id="imagem_url" name="imagem_url" placeholder="https://...">
+                    </div>
+
+                    <button type="submit" class="btn-dark">Salvar Produto</button>
+                </form>
             </div>
         </div>
     </div>
