@@ -1,4 +1,4 @@
-
+<?php include './pages/home.php' ?>
 <?php
 $pagina = $_GET['pagina'] ?? 'home';
 
