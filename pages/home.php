@@ -15,7 +15,7 @@ require __DIR__ . '/includes/nav.php';
             <?php while ($roupa = $resultado->fetch_assoc()): ?>
                 <div class="col" style="max-width: 320px;">
                     <div class="card h-100 shadow-sm border-0">
-                         <img src="<?= htmlspecialchars($roupa['imagem']) ?>" class="card-img-top img-vitrine-custom" alt="<?= htmlspecialchars($roupa['nome']) ?>" onerror="this.onerror=null; this.src='https://placehold.co'">
+                        <img src="<?= htmlspecialchars($roupa['imagem']) ?>" class="card-img-top img-vitrine-custom" alt="<?= htmlspecialchars($roupa['nome']) ?>" onerror="this.onerror=null; this.src='https://placehold.co'">
 
                         <div class="card-body d-flex flex-column justify-content-between text-center">
                             <div>
@@ -24,7 +24,10 @@ require __DIR__ . '/includes/nav.php';
                             </div>
                             <div>
                                 <p class="text-success fw-bold fs-5 mb-3">R$ <?= number_format($roupa['preco'], 2, ',', '.') ?></p>
-                                <button class="btn btn-dark w-100">Comprar</button>
+                                <a href="index.php?pagina=carrinho&adicionar=<?= $roupa['id'] ?>" class="btn-dark" style="display: block; text-decoration: none;">
+                                    COMPRAR
+                                </a>
+
                             </div>
                         </div>
                     </div>
