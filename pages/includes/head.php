@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESTILO's  LOJA DE ROUPAS</title>
+    <title>ESTILO's  LOJA DE ROUPAS moda urbana e estilo</title>
     <link href="https://jsdelivr.net" rel="stylesheet">
     <link href="https://jsdelivr.net" rel="stylesheet">
     <link href="https://googleapis.com" rel="stylesheet">
