@@ -15,7 +15,7 @@ require __DIR__ . '/includes/nav.php';
             <?php while ($roupa = $resultado->fetch_assoc()): ?>
                 <div class="col" style="max-width: 320px;">
                     <div class="card h-100 shadow-sm border-0">
-                        <img src="<?= htmlspecialchars($roupa['imagem']) ?>" class="card-img-top img-vitrine-custom" alt="<?= htmlspecialchars($roupa['nome']) ?>" onerror="this.onerror=null; this.src='https://placehold.co'">
+                        <img src="<?= htmlspecialchars($roupa['imagem']) ?>" class="card-img-top img-vitrine-custom" alt="<?= htmlspecialchars($roupa['nome']) ?>" onerror="this.onerror=null; this.src='https://placehold.co'"
 
                         <div class="card-body d-flex flex-column justify-content-between text-center">
                             <div>
