@@ -99,6 +99,19 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+
+            .card {
+                background: #ffffff;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                margin-bottom: 24px;
+            }
+
         }
 
         .card:hover {
