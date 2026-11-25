@@ -4,10 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESTILO's  LOJA DE ROUPAS moda urbana e estilo</title>
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <link rel="stylesheet" href="https://googleapis.com">
     <style>
         * {
             box-sizing: border-box;
@@ -70,7 +68,7 @@
             color: #ffffff;
         }
 
-        s main {
+        main {
             flex: 1;
             max-width: 1100px;
             width: 100%;
@@ -173,7 +171,7 @@
             font-size: 0.85rem;
         }
 
-       
+
         .form-container {
             max-width: 550px;
             margin: 0 auto;
