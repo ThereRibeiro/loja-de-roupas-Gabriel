@@ -60,25 +60,32 @@ $categorias = $conexao->query("SELECT id, nome_categoria FROM categorias ORDER B
                         <input type="number" step="0.01" id="preco" name="preco" required placeholder="Ex: 199.90">
                     </div>
 
-                    <div class="form-group">
-                        <label for="categoria">Categoria / Seção</label>
-                        <input type="text" id="categoria" name="categoria" required placeholder="Ex: Vitrine de Destaques">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="imagem_arquivo">Escolher Foto do Computador (Opcional)</label>
-                        <input type="file" id="imagem_arquivo" name="imagem_arquivo" accept="image/*">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="imagem_url">Ou Cole o Link da Foto (Opcional)</label>
-                        <input type="text" id="imagem_url" name="imagem_url" placeholder="https://...">
-                    </div>
-
-                    <button type="submit" class="btn-dark">Salvar Produto</button>
-                </form>
+                    <<div class="form-group">
+                        <label for="categoria_id">Categoria / Seção</label>
+                        <select id="categoria_id" name="categoria_id" required>
+                            <option value="">Selecione uma categoria</option>
+                            <?php while ($cat = $categorias->fetch_assoc()): ?>
+                                <option value="<?= $cat['id'] ?>">
+                                    <?= htmlspecialchars($cat['nome_categoria']) ?>
+                                </option>
+                            <?php endwhile; ?>
+                        </select>
             </div>
+
+            <div class="form-group">
+                <label for="imagem_arquivo">Escolher Foto do Computador (Opcional)</label>
+                <input type="file" id="imagem_arquivo" name="imagem_arquivo" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label for="imagem_url">Ou Cole o Link da Foto (Opcional)</label>
+                <input type="text" id="imagem_url" name="imagem_url" placeholder="https://...">
+            </div>
+
+            <button type="submit" class="btn-dark">Salvar Produto</button>
+            </form>
         </div>
+    </div>
     </div>
 </main>
 

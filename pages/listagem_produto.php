@@ -13,7 +13,12 @@ if (isset($_GET['excluir'])) {
 }
 
 
-$resultado = $conexao->query("SELECT * FROM produtos ORDER BY id DESC");
+$sql = "SELECT produtos.*, categorias.nome_categoria 
+        FROM produtos 
+        INNER JOIN categorias ON produtos.categoria_id = categorias.id 
+        ORDER BY produtos.id DESC";
+$resultado = $conexao->query($sql);
+
 
 require __DIR__ . '/includes/head.php';
 require __DIR__ . '/includes/header.php';
@@ -46,7 +51,7 @@ require __DIR__ . '/includes/nav.php';
                             <tr>
                                 <td class="fw-bold text-secondary">#<?= $produto['id'] ?></td>
                                 <td class="fw-semibold"><?= htmlspecialchars($produto['nome']) ?></td>
-                                <td><span class="badge bg-secondary"><?= htmlspecialchars($produto['categoria']) ?></span></td>
+                                <td><span class="badge bg-secondary"><?= htmlspecialchars($produto['nome_categoria']) ?></span></td>
                                 <td class="text-success fw-bold">R$ <?= number_format($produto['preco'], 2, ',', '.') ?></td>
                                 <td class="text-end">
                                     <a href="index.php?pagina=estoque&excluir=<?= $produto['id'] ?>"
@@ -64,9 +69,3 @@ require __DIR__ . '/includes/nav.php';
                         </tr>
                     <?php endif; ?>
                 </tbody>
-            </table>
-        </div>
-    </div>
-</main>
-
-<?php require __DIR__ . '/includes/footer.php'; ?>
