@@ -6,7 +6,7 @@ $mensagem = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = $_POST['nome'] ?? '';
     $preco = $_POST['preco'] ?? 0;
-    $categoria = $_POST['categoria'] ?? '';
+    $categoria_id = $_POST['categoria_id'] ?? '';
     $imagem = $_POST['imagem_url'] ?? '';
 
     if (isset($_FILES['imagem_arquivo']) && $_FILES['imagem_arquivo']['error'] === UPLOAD_ERR_OK) {
@@ -21,9 +21,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    if (!empty($nome) && !empty($preco) && !empty($categoria)) {
-        $stmt = $conexao->prepare("INSERT INTO produtos (nome, preco, categoria, imagem) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("sdss", $nome, $preco, $categoria, $imagem);
+    if (!empty($nome) && !empty($preco) && !empty($categoria_id)) {
+        $stmt = $conexao->prepare("INSERT INTO produtos (nome, preco, categoria_id, imagem) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("sdis", $nome, $preco, $categoria_id, $imagem);
+
 
         if ($stmt->execute()) {
             $mensagem = '<div class="alert alert-success"><strong>Sucesso!</strong> Produto cadastrado com foto na vitrine e no estoque.</div>';
@@ -37,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require __DIR__ . '/includes/head.php';
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/nav.php';
+$categorias = $conexao->query("SELECT id, nome_categoria FROM categorias ORDER BY nome_categoria ASC");
 ?>
 
 <main class="container my-5">
